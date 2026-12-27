@@ -1,0 +1,19 @@
+{
+  "appName": "OctaneLabel Local",
+  "version": "1.0.1",
+  "workId": "octanelabel-local",
+  "salesEnabled": false,
+  "checkoutEnabled": false,
+  "proUnlocked": false,
+  "freeCsvRowLimit": 100,
+  "plannedPricingAnchor": "Creem $29 Solo / $49 Sign-Shop & Multi-Fuel Distributor Batch (Inactive — Free Local Preview)",
+  "copyrightNotice": "© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.",
+  "standards": [
+    "US FTC 16 CFR §306.12 & §306.10 — Automotive Fuel Rating Dispenser Labels (Gasoline Octane, Ethanol Flex Fuel E15–E83, Biodiesel B6–B100 Blue PMS 277, Biomass-Based Diesel Orange PMS 1495, Alternative Liquid Fuels 1- & 2-Component)",
+    "US FTC 16 CFR §309.17 — Non-Liquid Alternative Vehicle Fuel Dispenser Labels (CNG & Hydrogen, 1- & 2-Component)",
+    "US EPA 40 CFR §1090.1510 — E15 Dispenser Label (3.625 x 3.125 in., exempts duplicate FTC label under 16 CFR §306.10(a))",
+    "16 CFR §1.98(d) (90 FR 5581) — FTC Act §5(m)(1)(A) Civil Penalty Baseline ($53,088 per violation)",
+    "Native DeviceCMYK Vector PDF (1:1 Trim/Bleed & US Letter 8-Up/6-Up Cut Sheets), Layered Cutline SVG, AutoCAD R12 DXF & Offline RFC-4180 Sign-Shop Batch CSV (<= 100 Rows)"
+  ],
+  "regulatoryBoundaryNotice": "Independent Offline Prepress Tool (Free Local Preview · salesEnabled: false) · Not affiliated with, endorsed by, certified by, or approved by the US Federal Trade Commission (FTC), US Environmental Protection Agency (EPA), ASTM, or any state weights-and-measures agency. Performs 16 CFR §306.12 / §309.17 and 40 CFR §1090.1510 graphic/typographic prepress formatting and rule checks only — does NOT certify laboratory ASTM D2699/D2700/D4814 fuel testing, replace outdoor 1-year fuel-resistant decal material qualification (§306.12(e) / §309.17(e)), or constitute legal advice."
+}

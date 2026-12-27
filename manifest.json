@@ -1,0 +1,17 @@
+{
+  "name": "OctaneLabel Local v1.0.1",
+  "short_name": "OctaneLabel",
+  "description": "100% browser-local US FTC 16 CFR §306.12 / §309.17 and EPA 40 CFR §1090.1510 fuel dispenser label DeviceCMYK PDF, layered SVG, CAD R12 DXF, and Sign-Shop CSV batch prepress engine.",
+  "author": "© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

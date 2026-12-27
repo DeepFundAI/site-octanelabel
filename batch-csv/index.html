@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>Batch CSV (100 Rows) — OctaneLabel Local v1.0.1</title>
+  <meta name="description" content="100% browser-local RFC-4180 Sign-Shop Batch CSV validator and mixed-size Multi-Up DeviceCMYK PDF, SVG, and CAD DXF generator for US FTC 16 CFR 306.12, 309.17, and EPA E15 fuel labels.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://octanelabel.deepfundai.com/batch-csv/">
+  <meta property="og:title" content="Batch CSV (100 Rows) — OctaneLabel Local v1.0.1">
+  <meta property="og:description" content="Zero-upload 13-column RFC-4180 Sign-Shop Batch CSV validator and Multi-Up DeviceCMYK press sheet generator for US FTC 16 CFR 306.12, 309.17, and EPA E15 pump labels.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://octanelabel.deepfundai.com/batch-csv/">
+  <meta property="og:image" content="https://octanelabel.deepfundai.com/assets/og-octanelabel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Batch CSV (100 Rows) — OctaneLabel Local v1.0.1">
+  <meta name="twitter:description" content="Zero-upload 13-column Sign-Shop Batch CSV validator and Multi-Up DeviceCMYK PDF, SVG, and R12 DXF builder for FTC &amp; EPA fuel pump labels.">
+  <meta name="twitter:image" content="https://octanelabel.deepfundai.com/assets/og-octanelabel.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand-mark">16 CFR 306</span>
+        <div>
+          <span class="brand-title">OctaneLabel Local v1.0.1</span>
+          <span class="brand-sub">Sign-Shop 13-Column RFC-4180 Fuel Pump Label Batch Imposition (Up to 100 Rows)</span>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Primary">
+        <a class="nav-pill" href="../">306/309 Workbench</a>
+        <a class="nav-pill active" href="./">Batch CSV (100 Rows)</a>
+        <a class="nav-pill" href="../ftc-306-guide/">FTC 306 &amp; EPA Guide</a>
+        <a class="nav-pill" id="about-open" href="#about-modal">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="disclosure-strip">Independent Offline Batch Prepress Tool (Free Local Preview &middot; salesEnabled: false) &middot; Strictly up to 100 RFC-4180 rows client-side; rejects unclosed quotes, unknown or duplicate columns, exempt B5 biodiesel/biomass rows, invalid octane increments, and dual-component sums over 100%.</div>
+
+    <section class="card mb-14">
+      <h2>1. Strict 13-Column RFC-4180 Sign-Shop CSV Input</h2>
+      <p class="muted-txt">Required exact 13-column header: <span class="inline-code">row_id,fuel_type,octane_rating,ethanol_pct,ethanol_style,biodiesel_pct,blend_header_style,fuel_name,comp1_name,comp1_pct,comp2_name,comp2_pct,copies</span> (unique <span class="inline-code">row_id</span> per row; valid <span class="inline-code">copies</span>: integers 1 to 24; mixed trim sizes auto-grouped into 8-Up 3&quot;&times;2.5&quot; with 1/16&quot; safe bleed and 6-Up 3.625&quot;&times;3.125&quot; with 0.125&quot; bleed US Letter sheets).</p>
+      <div class="preset-bar mb-10">
+        <button type="button" class="btn accent btn-sm" id="btn-load-sample-csv">Load Sample Multi-Fuel CSV</button>
+        <button type="button" class="btn btn-sm" id="btn-parse-csv">Validate &amp; Parse CSV</button>
+        <label class="btn btn-sm" for="csv-file-input">Upload Local CSV<input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden"></label>
+        <button type="button" class="btn primary btn-sm" id="btn-batch-pdf-sheet">Export Multi-Up DeviceCMYK Sheet PDF</button>
+        <button type="button" class="btn btn-sm" id="btn-batch-export-dxf-zip">Export Batch CAD DXF Bundle</button>
+      </div>
+      <div class="field">
+        <label for="csv-textarea">CSV Content (max 100 data rows; zero cloud upload)</label>
+        <textarea id="csv-textarea" rows="10" spellcheck="false"></textarea>
+      </div>
+      <div id="csv-summary" class="gate-box ok mt-10">Load the sample CSV or paste up to 100 rows to run fail-closed 16 CFR 306 / 309 &amp; 40 CFR 1090.1510 validation.</div>
+      <div id="csv-errors" class="alert-box hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Per-Row Statutory Validation &amp; Single-Row Prepress Export</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Row ID</th><th>Fuel Type &amp; Rule</th><th>Trim &amp; CMYK</th><th>Copies</th><th>Status</th><th>Diagnostics</th><th>Row Export</th></tr></thead>
+          <tbody id="csv-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div><strong>OctaneLabel Local v1.0.1</strong> &middot; Offline Sign-Shop Batch Prepress Engine &middot; <a href="#about-modal">About &amp; Copyright</a></div>
+    <div class="footer-copyright">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.</div>
+    <div class="footer-disclaimer">Regulatory Boundary Notice: Any row failing 16 CFR &sect;306.10, &sect;306.12, &sect;309.17, or 40 CFR &sect;1090.1510 rules hard-blocks batch PDF export. Not affiliated with the U.S. FTC or EPA.</div>
+  </footer>
+
+  <div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="about-modal-title">About OctaneLabel Local v1.0.1 &amp; Copyright</h2>
+        <a class="btn btn-sm" id="about-close" href="#top">Close</a>
+      </div>
+      <div class="modal-body">
+        <p><strong>&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved.</strong> Unauthorized mirroring, scraping, or redistribution is prohibited.</p>
+        <p>Offline RFC-4180 sign-shop CSV validator and DeviceCMYK Multi-Up PDF, SVG, and CAD DXF generator for US FTC 16 CFR Part 306 / Part 309 and EPA 40 CFR &sect;1090.1510. Zero cloud uploads, zero cookies, strict <span class="inline-code">connect-src 'none'</span>.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="../js/batch-app.mjs"></script>
+</body>
+</html>

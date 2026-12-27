@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>OctaneLabel Local v1.0.1 — US FTC 16 CFR 306 / 309 &amp; EPA E15 Fuel Pump Prepress</title>
+  <meta name="description" content="100% browser-local US FTC 16 CFR 306.12, 16 CFR 309.17, and EPA 40 CFR 1090.1510 fuel pump rating label prepress studio: native DeviceCMYK 1:1 &amp; Multi-Up PDFs, cutline SVGs, and R12 CAD DXF.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://octanelabel.deepfundai.com/">
+  <link rel="manifest" href="./manifest.json">
+  <meta property="og:title" content="OctaneLabel Local v1.0.1 — US FTC 16 CFR 306 / 309 &amp; EPA E15 Prepress">
+  <meta property="og:description" content="Zero-upload browser-local fuel dispenser label studio for E15/E85 ethanol flex, Biodiesel Blue PMS 277, Biomass Diesel Orange PMS 1495, specialty octane, and CNG/Hydrogen in DeviceCMYK PDF, SVG, and DXF.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://octanelabel.deepfundai.com/">
+  <meta property="og:image" content="https://octanelabel.deepfundai.com/assets/og-octanelabel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OctaneLabel Local v1.0.1 — US FTC 16 CFR 306 / 309 &amp; EPA E15 Prepress">
+  <meta name="twitter:description" content="Zero-upload US FTC 16 CFR 306.12, 309.17, and EPA E15 pump label prepress: DeviceCMYK PDFs, 8-Up/6-Up Letter sheets, cutline SVG &amp; R12 DXF.">
+  <meta name="twitter:image" content="https://octanelabel.deepfundai.com/assets/og-octanelabel.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand-mark">16 CFR 306</span>
+        <div>
+          <span class="brand-title">OctaneLabel Local v1.0.1</span>
+          <span class="brand-sub">US FTC 16 CFR &sect;306.12 / &sect;309.17 &amp; EPA 40 CFR &sect;1090.1510 Dispenser Prepress — 100% Browser-Local DeviceCMYK</span>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Primary">
+        <a class="nav-pill active" href="./">306/309 Workbench</a>
+        <a class="nav-pill" href="./batch-csv/">Batch CSV (100 Rows)</a>
+        <a class="nav-pill" href="./ftc-306-guide/">FTC 306 &amp; EPA Guide</a>
+        <a class="nav-pill" id="about-open" href="#about-modal">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="disclosure-strip">Independent Offline Prepress Tool (Free Local Preview &middot; salesEnabled: false) &middot; Not affiliated with, endorsed by, or approved by the U.S. FTC or EPA. Enforces 16 CFR &sect;306.12(d) / &sect;309.17(d) zero-extra-marks inside the label trim box; operators remain responsible for ASTM octane testing and &sect;306.12(e) weather-resistant vinyl/ink media.</div>
+
+    <section class="kpi-strip" aria-label="Regulatory Prepress Highlights">
+      <div class="kpi-card"><div class="kpi-label">Regulated Modalities</div><div class="kpi-val">8 Statutory Modes (M1&ndash;M8)</div></div>
+      <div class="kpi-card"><div class="kpi-label">Color &amp; Scaling</div><div class="kpi-val">DeviceCMYK &middot; 0 RGB &middot; 100% Tz</div></div>
+      <div class="kpi-card"><div class="kpi-label">Press &amp; Plotter Exports</div><div class="kpi-val">1:1 + 8-Up/6-Up PDF &middot; SVG &middot; DXF</div></div>
+      <div class="kpi-card"><div class="kpi-label">Civil Penalty Baseline</div><div class="kpi-val">$53,088 / Violation (&sect;1.98)</div></div>
+    </section>
+
+    <div class="workbench">
+      <div class="col">
+        <section class="card">
+          <h2>1. Quick Presets &amp; Statutory Fuel Modality</h2>
+          <div id="preset-bar" class="preset-bar mb-10" aria-label="Fuel Label Presets"></div>
+          <div class="field">
+            <label for="fuel-type">Fuel Modality (US FTC 16 CFR Part 306 / Part 309 &amp; EPA 40 CFR &sect;1090.1510)</label>
+            <select id="fuel-type">
+              <option value="gasoline">M1 &middot; Gasoline Octane (16 CFR &sect;306.12(a)(1) &middot; 3&quot;x2.5&quot; Yellow)</option>
+              <option value="ethanol_flex">M2 &middot; Ethanol Flex Fuel E15&ndash;E83 (16 CFR &sect;306.12(a)(4) &middot; 3&quot;x2.5&quot; Orange)</option>
+              <option value="epa_e15">M3 &middot; EPA E15 Dispenser Label (40 CFR &sect;1090.1510 &middot; 3.625&quot;x3.125&quot; Orange/Black)</option>
+              <option value="biodiesel">M4 &middot; Biodiesel &amp; Blends B6&ndash;B100 (16 CFR &sect;306.12(a)(5)(7)(9) &middot; Blue PMS 277)</option>
+              <option value="biomass_diesel">M5 &middot; Biomass-Based Diesel 6%&ndash;100% (16 CFR &sect;306.12(a)(6)(8)(10) &middot; Orange PMS 1495)</option>
+              <option value="alt_liquid_1">M6 &middot; Alternative Liquid Fuel 1-Component (16 CFR &sect;306.12(a)(2) &middot; M-85 / LNG / LPG)</option>
+              <option value="alt_liquid_2">M7 &middot; Alternative Liquid Fuel 2-Components (16 CFR &sect;306.12(a)(3) &middot; Orange)</option>
+              <option value="non_liquid">M8 &middot; Non-Liquid Vehicle Fuel CNG / Hydrogen (16 CFR &sect;309.17 &middot; Orange)</option>
+            </select>
+          </div>
+          <div class="mode-panel" data-section="gasoline">
+            <h3>M1 &middot; Gasoline Octane Rating (&sect;306.12(a)(1) &amp; &sect;306.10(c))</h3>
+            <div class="field">
+              <label for="octane-rating">Minimum Octane Rating (R+M)/2 (60 to 120, whole or .5 half-integer only)</label>
+              <input id="octane-rating" type="text" value="93" inputmode="decimal" autocomplete="off">
+              <span class="field-hint">Non-half decimals (e.g. 87.3) are hard-blocked under 16 CFR &sect;306.10(c).</span>
+            </div>
+          </div>
+
+          <div class="mode-panel hidden" data-section="ethanol_flex">
+            <h3>M2 &middot; Ethanol Flex Fuel (&sect;306.12(a)(4) &middot; 81 FR 2063)</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="ethanol-pct">Ethanol Percentage (whole integer, above 10% up to 83%)</label>
+                <input id="ethanol-pct" type="text" value="83" inputmode="numeric" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="ethanol-style">Top Banner Disclosure Style</label>
+                <select id="ethanol-style">
+                  <option value="range_51_83">51%-83% ETHANOL (permitted when pct is 51 to 83)</option>
+                  <option value="exact">Exact XX% ETHANOL</option>
+                  <option value="round10">Nearest 10% Multiple XX% ETHANOL</option>
+                </select>
+              </div>
+            </div>
+            <span class="field-hint">Blends from 11% to 15% display a &sect;306.10(a) advisory noting that posting the EPA E15 label exempts duplicate FTC flex-fuel labeling. Rounding 11%&ndash;14% to the nearest 10% is hard-blocked to prevent an illegal &quot;10% ETHANOL&quot; header.</span>
+          </div>
+
+          <div class="mode-panel hidden" data-section="epa_e15">
+            <h3>M3 &middot; EPA E15 Dispenser Label (40 CFR &sect;1090.1510)</h3>
+            <div class="info-box m-0">Statutory fixed-format federal dispenser label at <strong>3.625&quot; &times; 3.125&quot;</strong> (261 &times; 225 pt) in Orange PMS 1495 &amp; Process Black with diagonal top-left <strong>ATTENTION</strong> ribbon, <strong>E15 / Up to 15% ethanol</strong>, and mandatory 2001+ passenger vehicle &amp; federal prohibition copy. Multi-Up press export automatically switches to <strong>6-Up US Letter</strong>.</div>
+          </div>
+
+          <div class="mode-panel hidden" data-section="biodiesel biomass_diesel">
+            <h3>M4 / M5 &middot; Biodiesel (Blue PMS 277) &amp; Biomass-Based Diesel (Orange PMS 1495)</h3>
+            <div class="grid-2">
+              <div class="field">
+                <label for="biodiesel-pct">Blend Percentage (whole integer, 6% to 100%; 5% or below exempt)</label>
+                <input id="biodiesel-pct" type="text" value="20" inputmode="numeric" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="blend-header-style">B6&ndash;B20 Header Format</label>
+                <select id="blend-header-style">
+                  <option value="numbered">Specific Percentage (e.g. B20 / 20%)</option>
+                  <option value="generic">Generic Statutory Header (6%&ndash;20% tier only)</option>
+                </select>
+              </div>
+            </div>
+            <span class="field-hint">Biodiesel uses Blue PMS 277 (CMYK 28/7/0/0); Biomass-Based Diesel strictly uses Orange PMS 1495 (CMYK 0/52/100/0). Blends at 5% or lower are exempt and hard-blocked; Generic headers are restricted to 6%&ndash;20% blends only.</span>
+          </div>
+
+          <div class="mode-panel hidden" data-section="non_liquid">
+            <h3>M8 &middot; Non-Liquid Alternative Vehicle Fuel (16 CFR &sect;309.17)</h3>
+            <div class="field">
+              <label for="nonliquid-mode">Component Mode (CNG / Hydrogen)</label>
+              <select id="nonliquid-mode">
+                <option value="single">Single Principal Component (&sect;309.17(a)(1))</option>
+                <option value="dual">Two Principal Components (&sect;309.17(a)(2))</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mode-panel hidden" data-section="alt_liquid_1 alt_liquid_2 non_liquid">
+            <h3>Principal Fuel &amp; Component Ratings (ALL CAPS &middot; Orange PMS 1495)</h3>
+            <div class="grid-3">
+              <div class="field">
+                <label for="custom-fuel-name">Fuel Type Name (ALL CAPS)</label>
+                <input id="custom-fuel-name" type="text" value="M-85" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="comp1-name">Component 1 Name</label>
+                <input id="comp1-name" type="text" value="METHANOL" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="comp1-pct">Component 1 Min %</label>
+                <input id="comp1-pct" type="text" value="85" inputmode="numeric" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="mode-panel hidden" data-section="alt_liquid_2 non_liquid">
+            <div class="grid-2">
+              <div class="field">
+                <label for="comp2-name">Component 2 Name (ALL CAPS)</label>
+                <input id="comp2-name" type="text" value="ETHANOL" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="comp2-pct">Component 2 Min % (Comp1 + Comp2 up to 100%)</label>
+                <input id="comp2-pct" type="text" value="10" inputmode="numeric" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="mode-panel">
+            <h3>2. Prepress Geometry, Bleed &amp; Die-Cut Options</h3>
+            <div class="check-row">
+              <label><input id="include-bleed" type="checkbox" checked> Include bleed &amp; corner crop marks (0.125&quot; on 1:1 / 6-Up / SVG / DXF; 1/16&quot; on 8-Up Letter)</label>
+              <label><input id="include-cutline" type="checkbox" checked> Include vector cutline layer (SVG preview &amp; export)</label>
+            </div>
+            <span class="field-hint">1:1 DeviceCMYK PDF embeds ISO /TrimBox and /BleedBox; 8-Up US Letter (3&quot;&times;2.5&quot;) uses 1/16&quot; (4.5 pt) safe press bleed for zero crop-mark collision. CAD R12 DXF always emits the exact CUTLINE layer.</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <h2>Live Statutory Audit &amp; 1:1 Vector Prepress Preview</h2>
+          <div id="spec-summary" class="spec-summary" aria-live="polite"></div>
+          <div id="validation-panel" class="gate-box ok mb-10" aria-live="polite">Checking 16 CFR Part 306 / 309 &amp; EPA E15 compliance...</div>
+
+          <div class="svg-frame" id="svg-preview" aria-label="1:1 Vector Label Preview"></div>
+
+          <div class="export-grid">
+            <button type="button" class="btn primary" id="btn-export-pdf-1up">Download 1:1 DeviceCMYK PDF</button>
+            <button type="button" class="btn primary" id="btn-export-pdf-sheet">Download Multi-Up Letter PDF</button>
+            <button type="button" class="btn accent" id="btn-export-svg">Download Layered Cutline SVG</button>
+            <button type="button" class="btn accent" id="btn-export-dxf">Download CAD DXF (R12)</button>
+            <button type="button" class="btn" id="btn-export-json">Export Validated State JSON</button>
+            <label class="btn" for="json-file-input" id="lbl-import-json">Import State JSON<input id="json-file-input" type="file" accept=".json,application/json" class="hidden"></label>
+          </div>
+          <div class="status-line" id="export-status">100% browser-local execution (CSP connect-src 'none'). Zero extra marks or copyright inside label trim box (&sect;306.12(d) / &sect;309.17(d)).</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-bar">
+    <div><strong>OctaneLabel Local v1.0.1</strong> &middot; 100% Browser-Local Zero-Upload DeviceCMYK Prepress &middot; <a href="#about-modal">About &amp; Copyright</a></div>
+    <div class="footer-copyright">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.</div>
+    <div class="footer-disclaimer">Regulatory Boundary Notice: Performs US FTC 16 CFR Part 306 / Part 309 and US EPA 40 CFR &sect;1090.1510 geometry, color, and text validation only. Not affiliated with the FTC or EPA. Does not replace ASTM octane laboratory testing or &sect;306.12(e) outdoor weatherproof media certification.</div>
+  </footer>
+
+  <div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="about-modal-title">About OctaneLabel Local v1.0.1 &amp; Copyright</h2>
+        <a class="btn btn-sm" id="about-close" href="#top">Close</a>
+      </div>
+      <div class="modal-body">
+        <p><strong>&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved.</strong> Unauthorized mirroring, scraping, or redistribution is prohibited.</p>
+        <p>OctaneLabel Local runs 100% offline inside your browser (<span class="inline-code">CSP connect-src 'none'</span>, zero cookies, zero external libraries). Native DeviceCMYK PDFs enforce zero RGB, 100% Tz horizontal scaling, and clean artwork under 16 CFR &sect;306.12(d) and &sect;309.17(d).</p>
+        <p>Independent prepress utility only &mdash; not affiliated with the U.S. FTC or EPA; does not replace ASTM octane testing or outdoor fuel-resistant label material verification.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>
